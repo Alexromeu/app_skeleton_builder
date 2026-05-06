@@ -1,16 +1,18 @@
 # app_skeleton_builder
 
-A lightweight CLI tool for generating opinionated project skeletons with consistent structure and clean defaults. Designed to help you spin up new applications quickly while keeping architecture predictable and maintainable.
+A lightweight CLI tool that generates complete C++ project skeletons with modern tooling.  
+Each generated project includes CMake, Conan, tests, documentation folders, and a clean source/include layout — ready for immediate development.
 
 ---
 
 ## 🚀 Features
 
-- Generate ready‑to‑use project skeletons
-- Consistent folder structure across all generated apps
-- Minimal, dependency‑free core
-- Fast setup for prototypes or production starters
-- Extendable template system
+- Generates a full modern C++ project structure
+- Includes **CMake**, **Conan**, and **unit test** scaffolding
+- Creates `src/`, `include/`, `tests/`, `docs/`, and `external/` directories
+- Adds a starter `CMakeLists.txt` and `conanfile.txt`
+- Automatically includes a `LICENSE` and base `README.md`
+- Ensures consistent architecture across all new projects
 
 ---
 
@@ -21,7 +23,7 @@ git clone https://github.com/Alexromeu/app_skeleton_builder.git
 cd app_skeleton_builder
 ```
 
-Optional: install globally
+(Optional) Install globally:
 
 ```bash
 chmod +x app_skeleton_builder
@@ -32,29 +34,32 @@ sudo mv app_skeleton_builder /usr/local/bin/app-skel
 
 ## 🛠 Usage
 
-Generate a new project:
+Generate a new C++ project:
 
 ```bash
-./app_skeleton_builder my_app
+./app_skeleton_builder MyProject
 ```
 
-If installed globally:
+Or, if installed globally:
 
 ```bash
-app-skel my_app
+app-skel MyProject
 ```
 
-This creates:
+This produces:
 
 ```
-my_app/
-  src/
-  tests/
+MyProject/
+  CMakeLists.txt
+  conanfile.txt
+  LICENSE
   README.md
-  .gitignore
+  src/
+  include/
+  tests/
+  docs/
+  external/
 ```
-
-*(Adjust this tree once your template structure is finalized.)*
 
 ---
 
@@ -64,24 +69,24 @@ my_app/
 app_skeleton_builder/
   templates/
   builder/
-  main.sh   # or main.rs / main.py depending on your implementation
+  main.sh   # or main.cpp / main.py depending on your implementation
 ```
 
 ---
 
 ## 🧩 Custom Templates
 
-Add your own templates inside:
+Add new templates inside:
 
 ```
 templates/
-  default/
-  react/
-  c_project/
+  cpp_default/
+  cpp_minimal/
+  cpp_library/
   ...
 ```
 
-Each folder becomes a selectable skeleton.
+Each folder becomes a selectable skeleton type.
 
 ---
 
@@ -93,4 +98,4 @@ MIT License
 
 ## 📌 Status
 
-**Work in Progress** — core generator functional, template system expanding.
+**Work in Progress**
